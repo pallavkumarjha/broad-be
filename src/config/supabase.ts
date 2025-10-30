@@ -162,6 +162,18 @@ export interface Database {
           last_serviced_at: string | null;
           deleted_at: string | null;
           created_at: string;
+          is_primary: boolean;
+          category: string | null;
+          colorway: string | null;
+          plate: string | null;
+          mileage_km: number | null;
+          service_last_iso: string | null;
+          service_next_iso: string | null;
+          service_odometer_km: number | null;
+          service_focus: string[] | null;
+          service_next_checklist: string[] | null;
+          mods: string[] | null;
+          highlights: string[] | null;
         };
         Insert: {
           id?: string;
@@ -175,6 +187,18 @@ export interface Database {
           last_serviced_at?: string | null;
           deleted_at?: string | null;
           created_at?: string;
+          is_primary?: boolean;
+          category?: string | null;
+          colorway?: string | null;
+          plate?: string | null;
+          mileage_km?: number | null;
+          service_last_iso?: string | null;
+          service_next_iso?: string | null;
+          service_odometer_km?: number | null;
+          service_focus?: string[] | null;
+          service_next_checklist?: string[] | null;
+          mods?: string[] | null;
+          highlights?: string[] | null;
         };
         Update: {
           id?: string;
@@ -188,6 +212,119 @@ export interface Database {
           last_serviced_at?: string | null;
           deleted_at?: string | null;
           created_at?: string;
+          is_primary?: boolean;
+          category?: string | null;
+          colorway?: string | null;
+          plate?: string | null;
+          mileage_km?: number | null;
+          service_last_iso?: string | null;
+          service_next_iso?: string | null;
+          service_odometer_km?: number | null;
+          service_focus?: string[] | null;
+          service_next_checklist?: string[] | null;
+          mods?: string[] | null;
+          highlights?: string[] | null;
+        };
+      };
+      motorcycle_service_entries: {
+        Row: {
+          id: string;
+          motorcycle_id: string;
+          title: string;
+          date_iso: string;
+          summary: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          motorcycle_id: string;
+          title: string;
+          date_iso: string;
+          summary?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          motorcycle_id?: string;
+          title?: string;
+          date_iso?: string;
+          summary?: string | null;
+          created_at?: string;
+        };
+      };
+      motorcycle_tasks: {
+        Row: {
+          id: string;
+          motorcycle_id: string;
+          label: string;
+          status: 'pending' | 'done';
+          due_iso: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          motorcycle_id: string;
+          label: string;
+          status?: 'pending' | 'done';
+          due_iso?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          motorcycle_id?: string;
+          label?: string;
+          status?: 'pending' | 'done';
+          due_iso?: string | null;
+          created_at?: string;
+        };
+      };
+      motorcycle_documents: {
+        Row: {
+          id: string;
+          motorcycle_id: string;
+          title: string;
+          status: 'valid' | 'expiring' | 'expired';
+          updated_iso: string;
+          expires_iso: string | null;
+          storage: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          motorcycle_id: string;
+          title: string;
+          status: 'valid' | 'expiring' | 'expired';
+          updated_iso: string;
+          expires_iso?: string | null;
+          storage?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          motorcycle_id?: string;
+          title?: string;
+          status?: 'valid' | 'expiring' | 'expired';
+          updated_iso?: string;
+          expires_iso?: string | null;
+          storage?: string | null;
+          created_at?: string;
+        };
+      };
+      garage_workspace_notes: {
+        Row: {
+          garage_id: string;
+          content: string;
+          updated_at: string;
+        };
+        Insert: {
+          garage_id: string;
+          content?: string;
+          updated_at?: string;
+        };
+        Update: {
+          garage_id?: string;
+          content?: string;
+          updated_at?: string;
         };
       };
     };

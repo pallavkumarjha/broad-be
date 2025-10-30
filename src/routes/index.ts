@@ -9,5 +9,5 @@ export async function registerRoutes(fastify: FastifyInstance) {
   await fastify.register(authRoutes, { prefix: '/api/auth' });
   await fastify.register(profileRoutes, { prefix: '/api/profiles' });
   await fastify.register(rideRoutes, { prefix: '/api/rides' });
-  await fastify.register(garageRoutes, { prefix: '/api/garages' });
+  await fastify.register(garageRoutes, { prefix: '/api/garage' });
 }

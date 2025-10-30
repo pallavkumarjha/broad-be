@@ -86,7 +86,7 @@ export const RideQuerySchema = z.object({
 
 // Garage schemas
 export const CreateGarageSchema = z.object({
-  label: z.string().min(1).max(100),
+  label: z.string().min(1).max(100).optional(),
 });
 
 export const UpdateGarageSchema = z.object({
@@ -94,15 +94,28 @@ export const UpdateGarageSchema = z.object({
 });
 
 // Motorcycle schemas
+export const MotorcycleServiceSchema = z.object({
+  lastServiceISO: z.string().datetime().optional(),
+  nextServiceISO: z.string().datetime().optional(),
+  odometerAtServiceKm: z.number().min(0).optional(),
+  focus: z.array(z.string()).optional(),
+  nextChecklist: z.array(z.string()).optional(),
+});
+
 export const CreateMotorcycleSchema = z.object({
-  garageId: UuidSchema,
   make: z.string().min(1).max(50),
   model: z.string().min(1).max(50),
   year: z.number().int().min(1960).max(new Date().getFullYear() + 1),
   nickname: z.string().max(50).optional(),
   vin: z.string().length(17).optional(),
-  odometerKm: z.number().min(0).optional(),
-  lastServicedAt: z.string().date().optional(),
+  category: z.string().max(100).optional(),
+  colorway: z.string().max(100).optional(),
+  plate: z.string().max(50).optional(),
+  mileageKm: z.number().min(0).optional(),
+  service: MotorcycleServiceSchema.optional(),
+  mods: z.array(z.string()).optional(),
+  highlights: z.array(z.string()).optional(),
+  isPrimary: z.boolean().optional(),
 });
 
 export const UpdateMotorcycleSchema = z.object({
@@ -111,8 +124,62 @@ export const UpdateMotorcycleSchema = z.object({
   year: z.number().int().min(1960).max(new Date().getFullYear() + 1).optional(),
   nickname: z.string().max(50).optional(),
   vin: z.string().length(17).optional(),
-  odometerKm: z.number().min(0).optional(),
-  lastServicedAt: z.string().date().optional(),
+  category: z.string().max(100).optional(),
+  colorway: z.string().max(100).optional(),
+  plate: z.string().max(50).optional(),
+  mileageKm: z.number().min(0).optional(),
+  service: MotorcycleServiceSchema.optional(),
+  mods: z.array(z.string()).optional(),
+  highlights: z.array(z.string()).optional(),
+  isPrimary: z.boolean().optional(),
+});
+
+// Garage service history schemas
+export const CreateServiceEntrySchema = z.object({
+  title: z.string().min(1).max(200),
+  dateISO: z.string().datetime(),
+  summary: z.string().max(1000).optional(),
+});
+
+export const UpdateServiceEntrySchema = z.object({
+  title: z.string().min(1).max(200).optional(),
+  dateISO: z.string().datetime().optional(),
+  summary: z.string().max(1000).optional(),
+});
+
+// Garage task schemas
+export const CreateTaskSchema = z.object({
+  label: z.string().min(1).max(200),
+  status: z.enum(['pending', 'done']).optional(),
+  dueISO: z.string().datetime().optional(),
+});
+
+export const UpdateTaskSchema = z.object({
+  label: z.string().min(1).max(200).optional(),
+  status: z.enum(['pending', 'done']).optional(),
+  dueISO: z.string().datetime().optional(),
+});
+
+// Garage document schemas
+export const CreateDocumentSchema = z.object({
+  title: z.string().min(1).max(200),
+  status: z.enum(['valid', 'expiring', 'expired']),
+  updatedISO: z.string().datetime(),
+  expiresISO: z.string().datetime().optional(),
+  storage: z.string().max(200).optional(),
+});
+
+export const UpdateDocumentSchema = z.object({
+  title: z.string().min(1).max(200).optional(),
+  status: z.enum(['valid', 'expiring', 'expired']).optional(),
+  updatedISO: z.string().datetime().optional(),
+  expiresISO: z.string().datetime().optional(),
+  storage: z.string().max(200).optional(),
+});
+
+// Workspace notes schema
+export const UpdateWorkspaceNotesSchema = z.object({
+  content: z.string().optional(),
 });
 
 // Maintenance log schemas
@@ -158,6 +225,14 @@ export type CreateGarageInput = z.infer<typeof CreateGarageSchema>;
 export type UpdateGarageInput = z.infer<typeof UpdateGarageSchema>;
 export type CreateMotorcycleInput = z.infer<typeof CreateMotorcycleSchema>;
 export type UpdateMotorcycleInput = z.infer<typeof UpdateMotorcycleSchema>;
+export type MotorcycleServiceInput = z.infer<typeof MotorcycleServiceSchema>;
+export type CreateServiceEntryInput = z.infer<typeof CreateServiceEntrySchema>;
+export type UpdateServiceEntryInput = z.infer<typeof UpdateServiceEntrySchema>;
+export type CreateTaskInput = z.infer<typeof CreateTaskSchema>;
+export type UpdateTaskInput = z.infer<typeof UpdateTaskSchema>;
+export type CreateDocumentInput = z.infer<typeof CreateDocumentSchema>;
+export type UpdateDocumentInput = z.infer<typeof UpdateDocumentSchema>;
+export type UpdateWorkspaceNotesInput = z.infer<typeof UpdateWorkspaceNotesSchema>;
 export type CreateMaintenanceLogInput = z.infer<typeof CreateMaintenanceLogSchema>;
 export type UpdateMaintenanceLogInput = z.infer<typeof UpdateMaintenanceLogSchema>;
 export type CreateBookingInput = z.infer<typeof CreateBookingSchema>;
